@@ -330,7 +330,9 @@ def show_about(bundle: dict[str, Any]) -> None:
     cols = st.columns(2)
     with cols[0]:
         st.markdown('<div class="panel">', unsafe_allow_html=True)
-        panel_heading("Source data quality", f"The CSV has 50 missing values in each column; {int(raw.isna().any(axis=1).sum())} records have at least one missing field.")
+        missing_cells = int(raw.isna().sum().sum())
+        records_with_missing = int(raw.isna().any(axis=1).sum())
+        panel_heading("Source data quality", f"The active CSV has {missing_cells:,} missing cells; {records_with_missing:,} records have at least one missing field.")
         missing = pd.DataFrame({"Column": raw.columns, "Missing values": raw.isna().sum().values})
         missing = missing[missing["Missing values"] > 0].sort_values("Missing values", ascending=False)
         st.dataframe(missing, hide_index=True, use_container_width=True)
